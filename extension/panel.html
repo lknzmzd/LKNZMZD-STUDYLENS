@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyLens · LKNZMZD</title>
+  <link rel="icon" href="icons/mark.svg">
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <!-- reader -->
+  <main id="panel" aria-label="StudyLens">
+    <header class="bar">
+      <div class="brand"><img alt="" src="icons/mark.svg" width="34" height="34">StudyLens</div>
+      <button class="library" data-do="library"><span data-icon="Library"></span>Library</button>
+      <button class="icon" data-do="menu" title="More options" aria-label="More options"><span data-icon="Ellipsis"></span></button>
+    </header>
+    <div id="view"></div>
+    <footer><button data-do="webpage"><span data-icon="Globe"></span>Webpage</button><span class="dot"></span><span>LKNZMZD</span><span class="dot"></span><button data-do="about">StudyLens 1.1</button></footer>
+  </main>
+  <dialog id="dialog" aria-labelledby="modal-heading"></dialog>
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="panel.js"></script>
+</body>
+</html>

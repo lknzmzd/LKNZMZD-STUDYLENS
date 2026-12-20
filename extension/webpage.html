@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyLens by LKNZMZD · Flashcards, quizzes and revision notes</title>
+  <meta name="description" content="Turn selected text into flashcards, quizzes and revision notes. Try StudyLens in your browser or download the Chrome extension and send a set to LearnFlow.">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="icons/mark.svg">
+  <link rel="stylesheet" href="webpage.css">
+  <script type="module" src="webpage.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a class="brand" href="#main"><img src="icons/mark.svg" alt="" width="40" height="40">StudyLens</a>
+    <nav id="nav" aria-label="Main">
+      <a href="#tools">Study tools</a><a href="#learnflow">LearnFlow</a><a href="#help">FAQ</a>
+      <a href="https://github.com/lknzmzd/LKNZMZD-STUDYLENS" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.63 22.42c.58.1.78-.25.78-.56l-.01-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.73.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.94 10.94 0 0 1 5.76 0c2.21-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05a4.49 4.49 0 0 1 1.19 3.09c0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.15l-.02 3.18c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/></svg>GitHub</a>
+    </nav>
+    <button id="install-top" class="btn small solid" data-open="install">Get StudyLens</button>
+    <button id="hamburger" aria-controls="nav" aria-expanded="false" aria-label="Navigation menu"><span data-icon="List"></span></button>
+  </header>
+  <main id="main">
+    <section class="hero wrap">
+      <div class="lead">
+        <div class="eyebrow"><span class="rule"></span><span id="eyetext">LKNZMZD &nbsp; / &nbsp; Study tools</span></div>
+        <h1 id="headline">Read it.<br><em>Remember it.<svg viewBox="0 0 426 23" aria-hidden="true"><path d="M4 19Q153 -4 421 13Q230 5 50 21" fill="none" stroke="#ad8bf5" stroke-width="4" stroke-linecap="round"/></svg></em></h1>
+        <p id="subtitle">Highlight text as you read. Turn it into flashcards, quizzes and revision notes without leaving the page.</p>
+        <div class="buttons" id="start">
+          <button class="btn solid" data-open="install"><svg viewBox="0 0 24 24" width="22" height="22" stroke="white" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10.25"/><circle cx="12" cy="12" r="4.3"/><path d="M12 7.7H21M15.8 14l-4.7 8M8.25 14.2 3.8 6.5"/></svg>Get for Chrome</button>
+          <a class="btn outline" href="practice.html"><svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z"/></svg>Try the demo</a>
+        </div>
+        <div class="buttons" id="set-actions" hidden>
+          <button class="btn solid" id="send"><span data-icon="BookOpen"></span>Send to LearnFlow</button>
+          <button class="btn outline" id="export"><span data-icon="FileDown"></span>Markdown</button>
+          <a class="link" id="source" target="_blank" rel="noopener noreferrer" hidden>Open source article</a>
+        </div>
+        <p class="assurance"><span data-icon="CheckCircle2"></span><span id="footnote">Free to use &nbsp;·&nbsp; No account required</span></p>
+      </div>
+      <div class="visual" aria-label="Interactive flashcard">
+        <div class="field" aria-hidden="true"></div>
+        <svg class="stars" viewBox="0 0 550 460" fill="none" stroke="#392c58" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <path d="M42 66Q45 89 63 91Q45 92 42 116Q40 92 21 91Q40 87 42 66Z" fill="#c6a9ff"/>
+          <path d="M68 58v16m-8-8h16M501 318v19m-9-9h18"/>
+          <path d="M487 336Q488 354 504 355Q488 357 487 376Q484 357 470 355Q485 352 487 336Z" fill="#ffda83"/>
+          <g stroke="#6840d4" stroke-width="3.8"><path d="M474 70l12-30m4 41 29-19m-26 35 23-3"/></g>
+          <path stroke="#7452c1" d="M84 372c-53-11-62 42-27 39 30-2 12-29-1-12-11 13-27 20-40 15"/>
+        </svg>
+        <div class="deck">
+          <button id="sample-card" aria-label="Flip sample flashcard">
+            <span class="card-top"><span id="subject">Astronomy</span><span id="index">1 / 4</span></span>
+            <span class="inside" aria-live="polite">
+              <img id="saturn" src="icons/saturn.svg" width="300" height="150" alt="">
+              <strong id="prompt">Which planet is famous for its rings?</strong>
+            </span>
+            <span class="hint"><span data-icon="RotateCw"></span><span id="flip-label">Click to flip</span></span>
+          </button>
+        </div>
+        <div class="dots" id="dots" aria-label="Choose a flashcard"></div>
+      </div>
+    </section>
+    <section id="tools" class="tools"><div class="wrap">
+      <div class="heading"><h2>One highlight, three ways to study.</h2><p>Choose a tool to try it on a sample article.</p></div>
+      <div class="trio">
+        <a href="practice.html#cards"><span class="pict purple" data-tool="Layers"></span><strong>Flashcards</strong><span>Recall the answer, then flip the card. Edit the wording as you go.</span></a>
+        <a href="practice.html#quiz"><span class="pict mint" data-tool="ListChecks"></span><strong>Quizzes</strong><span>Test yourself with a quick quiz and retry the questions you missed.</span></a>
+        <a href="practice.html#notes"><span class="pict lemon" data-tool="NotebookPen"></span><strong>Revision notes</strong><span>Keep the key points together. Edit, copy or download them as Markdown.</span></a>
+      </div>
+    </div></section>
+    <section class="wrap flow" id="learnflow">
+      <div class="flow-art" aria-hidden="true"><img src="icons/mark.svg" width="86" height="86" alt=""><i></i><span data-tool="BookOpen"></span></div>
+      <div><h2>Keep practicing in LearnFlow.</h2>
+      <p>Choose <b>Webpage</b> in the extension to review your set, then <b>Send to LearnFlow</b> to add the cards to your review queue. In the demo, download a Markdown file and choose <b>Import document</b> in LearnFlow.</p>
+      <div class="buttons"><a class="btn ink" target="_blank" rel="noopener noreferrer" href="https://learnflow.lknzmzd.com/study/">Open LearnFlow</a>
+      <a class="link" target="_blank" rel="noopener noreferrer" href="https://learnflow.lknzmzd.com/guide/">Study guide</a></div></div>
+    </section>
+    <section class="wrap help" id="help"><h2>Questions, answered.</h2>
+      <details><summary>How do I install StudyLens?</summary><p>Download and extract the ZIP, enable Developer mode at <code>chrome://extensions</code>, choose <b>Load unpacked</b>, then select the extracted folder containing the manifest. Pin the extension. Select a passage and click its icon to begin.</p><button class="link" data-open="install">Installation options</button></details>
+      <details><summary>How are the questions created?</summary><p>Local rules look for definitions, key terms and facts in the selected passage. Each set can contain up to 20 cards and 8 revision points. Short, clear sentences work best. Check and edit the answers before studying.</p></details>
+      <details><summary>What does the Webpage button share?</summary><p>The extension opens its own copy of this page. You can flip through the current set or download a copy without sending any study text online. Sending to LearnFlow requires a separate action. Site links open only when selected.</p></details>
+      <details><summary>Where are my saved sets?</summary><p>Open the library in the extension or the demo where you saved them. Each has separate local storage. Export a copy before clearing your browser data. LearnFlow keeps its own copy after a transfer.</p></details>
+    </section>
+  </main>
+  <footer class="wrap"><span>StudyLens 1.1.0 by <a href="https://lknzmzd.xyz/" target="_blank" rel="noopener noreferrer">LKNZMZD</a></span><a id="live" hidden>Online version</a><button data-open="privacy">Privacy</button><a href="https://github.com/lknzmzd/LKNZMZD-STUDYLENS/blob/main/docs/CLOUDFLARE.md" target="_blank" rel="noopener noreferrer">Cloudflare guide</a><a href="https://github.com/lknzmzd/LKNZMZD-STUDYLENS/issues" target="_blank" rel="noopener noreferrer">Support</a></footer>
+  <dialog id="install" aria-labelledby="install-title">
+    <button class="close" aria-label="Close" data-close>×</button><h2 id="install-title">Get StudyLens for Chrome</h2>
+    <p>Version 1.1.0 · Desktop Chrome 116 or later</p>
+    <ol><li>Download and extract the ZIP to a folder you can keep.</li><li>Open <code>chrome://extensions</code> and switch on <b>Developer mode</b>.</li><li>Choose <b>Load unpacked</b> and select the folder with <code>manifest.json</code>.</li><li>Pin StudyLens and highlight a passage to start.</li></ol>
+    <a class="btn solid" id="package" href="downloads/StudyLens-Chrome.zip" download="LKNZMZD-StudyLens-1.1.0-Chrome.zip"><span data-icon="Download"></span>Download Chrome ZIP</a>
+  </dialog>
+  <dialog id="privacy" aria-labelledby="privacy-title"><button class="close" aria-label="Close" data-close>×</button><h2 id="privacy-title">Privacy</h2>
+    <p>StudyLens generates cards in your browser without analytics or AI requests. The demo and extension store saved sets separately on this device. The hosting provider receives ordinary page requests.</p>
+    <p>The extension’s Webpage button keeps your set in an extension tab. If you send a set, LearnFlow receives the title, notes, cards, optional tags and any source link you include. Quizzes and scores stay here. Local storage and exports are unencrypted.</p>
+    <p>Delete saved sets from Library and close the current draft. Close the webpage tab to discard its copy. Remove transferred copies separately in LearnFlow.</p>
+    <button class="btn outline" id="revoke" hidden>Revoke LearnFlow access</button>
+    <p class="status" role="status"></p></dialog>
+  <dialog id="transfer" aria-labelledby="send-heading"><button class="close" aria-label="Close" data-close>×</button>
+    <h2 id="send-heading">Send to LearnFlow</h2><p id="summary"></p>
+    <form id="form"><label>Subject (optional)<input name="subject" maxlength="80"></label><label>Topic (optional)<input name="topic" maxlength="80"></label>
+      <label id="include"><input name="include" type="checkbox" checked> Include the source link</label><small id="source-path"></small>
+      <p>Allow access to learnflow.lknzmzd.com to add one copy to its library. Finish any edits first. The study tab will reload.</p>
+      <button class="btn solid" id="submit" type="submit">Add to LearnFlow</button></form>
+    <p class="status" role="status"></p><button id="view" class="btn ink" hidden>View in LearnFlow</button>
+  </dialog>
+</body></html>
