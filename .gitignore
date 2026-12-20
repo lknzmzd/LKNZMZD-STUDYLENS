@@ -1,0 +1,12 @@
+node_modules/
+dist/
+public/
+release/
+.wrangler/
+.env
+.env.*
+.dev.vars*
+.DS_Store
+__pycache__/
+*.pyc
+*.log
