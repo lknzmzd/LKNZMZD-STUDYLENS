@@ -1,66 +1,61 @@
-# Deploy StudyLens on Cloudflare Pages
+# Deploy StudyLens with Cloudflare Workers
 
-This guide connects [lknzmzd/LKNZMZD-STUDYLENS](https://github.com/lknzmzd/LKNZMZD-STUDYLENS) to **your Cloudflare account**. Use Git integration for continuing updates. The site has no database, Worker, API key or server process. The private preview is a separate deployment.
+This repository is configured for **Cloudflare Workers Static Assets** (not Pages). The Worker serves the static website and Chrome download from `dist/`. There is no API, database, secret, or server-side runtime in this release.
 
-## Build settings
+## Exact Workers Builds settings
 
-| Setting | Value |
+| Dashboard field | Value |
 | --- | --- |
-| Provider | GitHub |
-| Repository | `lknzmzd/LKNZMZD-STUDYLENS` |
-| Suggested Pages project | `lknzmzd-studylens` if available |
+| Worker name | `lknzmzd-studylens` |
 | Production branch | `main` |
-| Framework preset | None |
-| Root directory | Leave blank for the repository root |
+| Root directory | `/` (repository root; leave blank if blank means root) |
 | Build command | `npm run build` |
-| Build output directory | `dist` |
-| Node.js | 22, selected by `.node-version` |
-| Required secrets | None |
+| Deploy command | `npx wrangler deploy` |
+| Build output | `dist/` (configured in `wrangler.jsonc`) |
+| Node.js | `22` |
+| Framework preset | `None` / `Other` |
+| Environment variables | None required |
+| Secrets | None required |
 
-## Connect GitHub once
+Do not set a Pages output directory in a Pages project for this setup. The Wrangler configuration deploys the contents of `dist/` as Worker static assets.
 
-1. Sign in to the [Cloudflare dashboard](https://dash.cloudflare.com/). Select the account that should own StudyLens.
-2. Go to **Workers & Pages → Create application**. Choose **Continue to Pages** or the Pages **Get started** link, then **Import an existing Git repository**.
-3. Choose GitHub and select **lknzmzd/LKNZMZD-STUDYLENS**. If Cloudflare requests GitHub access, limit it to this repository. If the repository is missing, review the Cloudflare GitHub App's repository access.
-4. Apply the settings above. If you see a required Wrangler deploy command, return to **Pages**. The project is configured for Pages Git integration.
-5. Choose **Save and Deploy**. Open the production URL from **Deployments** once the build succeeds. Record the exact assigned hostname. Project names can have a suffix if the preferred name is unavailable.
-6. Confirm **Settings → Build → Branch control** shows `main` as production with automatic production deployments enabled. Future pushes to `main` will build and publish. Other branches can use previews.
+## Connect the GitHub repository
 
-The build runs the tests first. The site root contains the homepage, an interactive reader, the ZIP at `/downloads/StudyLens-Chrome.zip`, local fonts and static assets. Only `dist` is published. Source, tests and credentials stay outside it.
+1. Sign in to the [Cloudflare dashboard](https://dash.cloudflare.com/).
+2. Open **Workers & Pages** and choose **Create** / **Create application**.
+3. Choose **Workers** and the Git integration / **Connect to Git** option (not Pages Direct Upload).
+4. Authorize the Cloudflare GitHub App for the repository `lknzmzd/LKNZMZD-STUDYLENS`.
+5. Select `main` as the production branch.
+6. Enter the exact build and deploy commands from the table above. Keep the root at the repository root.
+7. Save and deploy. Cloudflare should read `wrangler.jsonc` and create the Worker named `lknzmzd-studylens`.
+8. Check the latest deployment in the Worker dashboard. A successful deployment should be available on the Worker's `.workers.dev` hostname.
 
-## Webpage button and optional domain
+Workers Builds should redeploy production when a commit is pushed to `main`. Feature branches can be used for preview deployments if enabled for the project.
 
-With no active set, **Webpage** opens the hosted site when a live origin was configured at build time. For a production Pages build the script reads `CF_PAGES_URL` and uses the matching project’s stable Pages host. Without an origin it opens the bundled webpage.
+## Which domain should I use?
 
-With a set open, the extension always opens the bundled version in an extension tab. It carries a short-lived random identifier, keeping your cards, title and article URL out of web requests. The webpage can open LearnFlow, send a reviewed copy, open the original article and download Markdown. **Online version** opens the configured deployment without transmitting a set.
+**Recommended production address: `studylens.lknzmzd.com`.**
 
-To use the suggested address `studylens.lknzmzd.com` after confirming control of the domain:
+Use this subdomain because it clearly belongs to the LKNZMZD product family and leaves the root domain and your other apps untouched. In the Worker dashboard open **Settings → Domains & Routes → Add → Custom Domain**, enter `studylens.lknzmzd.com`, and follow Cloudflare's DNS/TLS prompts. The `lknzmzd.com` zone must be active in the same Cloudflare account. Do not manually replace existing records for `lknzmzd.com`, `learnflow.lknzmzd.com`, or other applications.
 
-1. Open the Pages project and select **Custom domains → Set up a custom domain**.
-2. Enter the subdomain, follow the DNS prompt and check for conflicting records before making a change. For external DNS, point only the `studylens` CNAME at the exact Pages hostname after adding the domain to Pages. Leave LearnFlow and the apex domain unchanged.
-3. After the domain is active over HTTPS, add the production build variable `STUDYLENS_ORIGIN` with the value `https://studylens.lknzmzd.com`. This public variable accepts only a bare HTTPS origin. It contains no credentials.
-4. Retry the production build. Download the new extension ZIP and reload the unpacked extension so its website button uses the custom address.
+If your domain is not managed by this Cloudflare account, use the generated `lknzmzd-studylens.<your-workers-subdomain>.workers.dev` address until the domain is added and active. Do not use the earlier private `*.chatgpt.site` preview as a production domain.
 
-## Verify the release
+## Extension website button
 
-- Compare the production deployment's commit with the latest successful `main` commit.
-- Flip the first astronomy card, select another card, open **Try the demo**, answer a quiz question and view **Notes**.
-- Open **Get for Chrome** and download the ZIP. Unzip it and check that `manifest.json` is at the top level and shows version 1.1.0.
-- Install in a test Chrome profile. Select a passage, click **Webpage** and check the title and cards. Confirm that nothing appears in LearnFlow until **Add to LearnFlow** is selected and access is granted.
-- Check **Privacy**, **GitHub**, **Support**, **Open LearnFlow** and the study guide. Verify a missing path shows the StudyLens 404 page.
+The extension uses a bundled webpage to display the current study set privately. The set is handed off inside the extension and is not placed in a public website URL or sent to the hosting server. When the side panel is empty, the Webpage button can open the configured live site. After attaching the custom domain, set the build variable `STUDYLENS_ORIGIN` to `https://studylens.lknzmzd.com` if you want new extension builds to open that site when no set is active. It must be an HTTPS origin with no path, query or fragment. Rebuild, download the Chrome ZIP, and reload the extension to apply the updated link.
 
-## Updates and recovery
+## Verify the deployment
 
-For a bad release, open **Deployments**, find a previous successful production deployment and choose **Rollback to this deployment**. Fix or revert the source on GitHub so the next build contains the correction. A website rollback does not change installed extension files.
+- Open `https://studylens.lknzmzd.com/` after the custom domain is active.
+- Open `/practice.html` and flip the sample card.
+- Download `/downloads/StudyLens-Chrome.zip`; confirm it is a valid ZIP.
+- Check the privacy page and 404 route.
+- Install the downloaded extension in a clean Chrome profile and test selection capture, the Webpage button, Markdown export, and optional LearnFlow transfer.
 
-For a separate manual deployment, create a **Direct Upload** Pages project and upload the Cloudflare ZIP, which has `index.html` at its root. This manual workflow has no automatic Git builds. Use a Git-integrated project for the primary site. Do not upload the Chrome archive as a website.
+## Rollback and updates
 
-## Cloudflare references
+Use the Worker's **Deployments** view to roll back to a previous successful deployment. Fix or revert the GitHub commit so the next deployment remains reproducible. Push future updates to `main`; Workers Builds will build and deploy using the committed Wrangler configuration.
 
-- [Git integration](https://developers.cloudflare.com/pages/get-started/git-integration/)
-- [Static HTML deployment](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/)
-- [Branch deployment controls](https://developers.cloudflare.com/pages/configuration/branch-build-controls/)
-- [Build environment variables](https://developers.cloudflare.com/pages/configuration/build-configuration/)
-- [Custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/)
-- [Headers](https://developers.cloudflare.com/pages/configuration/headers/)
-- [Rollback a deployment](https://developers.cloudflare.com/pages/configuration/rollbacks/)
+## Important distinction
+
+Cloudflare Pages and Cloudflare Workers are separate deployment products with different build/deploy configuration. This repository now targets **Workers Builds** using Wrangler. Do not create a Pages project for this same deployment unless you intentionally choose to switch back to Pages.
