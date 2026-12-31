@@ -61,7 +61,8 @@ const page = read('extension/panel.html')
 put(chrome + '/practice.html', page.replaceAll('href="index.html"', 'href="webpage.html"'));
 put(chrome + '/reader.css', read('demo/reader.css') + '\n.grain{mix-blend-mode:screen}\n');
 put('dist/practice.html', page);
-put('dist/index.html', read('extension/webpage.html'));
+put('dist/index.html', lknzmzdPublicSeo(read('extension/webpage.html')));
+put('dist/sitemap.xml', "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url><loc>https://studylens.lknzmzd.com/</loc></url>\n</urlset>\n");
 for (const name of [...publicFiles, 'reader.css'])
   fs.cpSync(chrome + '/' + name, 'dist/' + name, { recursive: true });
 for (const name of ['_headers', '404.html', 'robots.txt']) fs.copyFileSync('site/' + name, 'dist/' + name);
@@ -70,3 +71,13 @@ put('dist/downloads/StudyLens-Chrome.zip', upload);
 put('release/' + prefix + '-Chrome.zip', upload);
 put('release/' + prefix + '-Cloudflare.zip', zip('dist'));
 console.log('StudyLens ' + version + ' built into dist/ and release/.');
+
+
+// Public homepage metadata; never applied to demo, private, or workspace routes.
+function lknzmzdPublicSeo(html) {
+  const head = html.split(/<\/head>/i)[0];
+  const tags = [["name","author","Ilkin Azimzade"],["name","description","Make study cards and practice questions from text you select online. A LKNZMZD project by Ilkin Azimzade."],["property","og:type","website"],["property","og:site_name","LKNZMZD"],["property","og:title","LKNZMZD StudyLens"],["property","og:description","Make study cards and practice questions from text you select online. A LKNZMZD project by Ilkin Azimzade."],["property","og:url","https://studylens.lknzmzd.com/"],["name","twitter:card","summary"],["name","twitter:title","LKNZMZD StudyLens"],["name","twitter:description","Make study cards and practice questions from text you select online. A LKNZMZD project by Ilkin Azimzade."]];
+  const additions = tags.filter(([key, name]) => !new RegExp('\\b' + key + '\\s*=\\s*["\\\']' + name + '["\\\']', 'i').test(head)).map(([key, name, value]) => '<meta ' + key + '="' + name + '" content="' + value + '">');
+  if (!/\brel\s*=\s*["']canonical["']/i.test(head)) additions.push("<link rel=\"canonical\" href=\"https://studylens.lknzmzd.com/\">");
+  return html.replace(/<\/head>/i, () => additions.join('\n') + '\n</head>');
+}
